@@ -1,12 +1,14 @@
 /* =============================================
-   RETRO MODE (1995 web page)
+   RETRO MODE (late-90s web portal, in the spirit of Excite: white page, blue header bars, dense link boxes)
    Everything here is scoped to html.retro, so the regular site is untouched.
    The class is set before first paint by the inline script in index.html and
    toggled by the #style-toggle button. Uses !important on purpose: this sheet
-   has to beat Bootstrap and styles.css, including their id-based selectors.
+   has to beat Bootstrap and the ID-based rules in styles.css.
+   Blinking / scrolling bits only run when the visitor has not asked for
+   reduced motion.
    ============================================= */
 
-/* Retro-only extras (banner, counter, Netscape line): hidden unless retro is on */
+/* Retro-only extras (banner, marquee, counter, badges): hidden unless retro is on */
 .retro-only { display: none; }
 html.retro .retro-only { display: block; }
 
@@ -28,7 +30,7 @@ html.retro .retro-only { display: block; }
 #style-toggle:hover { background: #00d4ff; color: #0d1b2a; }
 #style-toggle:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
-/* ---------- Global reset: flat, square, no motion ---------- */
+/* ---------- Global reset: flat and square ---------- */
 html.retro { scroll-behavior: auto !important; }
 
 html.retro *,
@@ -37,118 +39,148 @@ html.retro *::after {
   border-radius: 0 !important;
   box-shadow: none !important;
   text-shadow: none !important;
-  animation: none !important;
   transition: none !important;
   backdrop-filter: none !important;
-  background-image: none !important;   /* kills hero + parallax photos */
 }
 
+/* Plain white page with a centered 900px column, like a portal front page */
 html.retro body {
-  background: #c0c0c0 !important;
+  background: #fff !important;
   color: #000 !important;
-  font-family: "Times New Roman", Times, serif !important;
-  font-size: 16px;
-  line-height: 1.3;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 14px;
+  line-height: 1.4;
 }
 
-html.retro h1, html.retro h2, html.retro h3,
+html.retro h1, html.retro h2, html.retro h3 {
+  font-family: Arial, Helvetica, sans-serif !important;
+  text-align: center !important;
+  letter-spacing: 0 !important;
+}
 html.retro p, html.retro li, html.retro span,
 html.retro .btn, html.retro .dropdown-item, html.retro .nav-link {
-  font-family: "Times New Roman", Times, serif !important;
+  font-family: Arial, Helvetica, sans-serif !important;
 }
 
 /* Icons are a modern touch; hide them */
 html.retro i[class*="fa-"],
 html.retro .scroll-hint { display: none !important; }
 
-/* ---------- Text colors (override light/dark section styling) ---------- */
+/* ---------- The centered "table" column ---------- */
+html.retro section {
+  max-width: 900px;
+  margin: 8px auto !important;
+  border: 1px solid #336699 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  color: #000 !important;
+}
+html.retro .section-light,
+html.retro .section-dark { padding: 0 0 14px !important; }
+html.retro #hero { background: #336699 !important; margin-top: 8px !important; }
+html.retro .hero-overlay { background: transparent !important; min-height: 0 !important; display: block !important; }
+html.retro #hero .container { height: auto !important; padding: 18px 12px !important; }
+
+/* Alternating white / pale-blue boxes */
+html.retro #skills   { background: #fff !important; }
+html.retro #projects { background: #eef4fb !important; }
+html.retro #about    { background: #fff !important; }
+html.retro #location { background: #eef4fb !important; }
+html.retro #contact  { background: #fff !important; }
+
+/* The photo bands are decoration; show them as a thin blue rule */
+html.retro .parallax-band {
+  display: block !important;
+  height: 3px !important;
+  max-width: 900px;
+  margin: 8px auto !important;
+  background: #99b3cc !important;
+}
+html.retro .parallax-band::after { display: none !important; }
+
+/* ---------- Text colors ---------- */
 html.retro .text-light,
 html.retro .text-muted-light,
-html.retro .section-title,
 html.retro .section-sub,
-html.retro .hero-name,
-html.retro .hero-title,
-html.retro .hero-lead,
 html.retro .about-lead,
 html.retro .location-city,
 html.retro .location-detail,
 html.retro .skill-card p,
 html.retro .project-card h3,
 html.retro .project-card p,
-html.retro .about-stat span,
-html.retro .site-footer,
-html.retro .terminal-prompt {
-  color: #000 !important;
+html.retro .about-stat span { color: #000 !important; }
+
+/* ---------- Channel-style header bars ---------- */
+html.retro .section-title,
+html.retro .section-title.text-light {
+  display: block;
+  background: #336699 !important;
+  color: #fff !important;
+  font-size: 1.05em !important;
+  font-weight: bold !important;
+  margin: 0 0 10px !important;
+  padding: 4px 10px !important;
+  text-align: left !important;
 }
+html.retro .section-title::before { content: "\00BB"; color: #ffcc00; margin-right: 0.4em; }
+html.retro .section-sub { max-width: none !important; text-align: left !important; font-size: 1em !important; padding: 0 10px; margin-bottom: 10px !important; }
 
-/* ---------- Layout shells ---------- */
-html.retro #hero,
-html.retro .hero-overlay,
-html.retro .section-light,
-html.retro .section-dark,
-html.retro .site-footer {
-  background: transparent !important;
-  min-height: 0 !important;
+/* Hero */
+html.retro .hero-name {
+  color: #fff !important;
+  font-size: 2.4em !important;
+  font-style: italic;
+  font-weight: bold !important;
+  margin: 0.2em 0 !important;
 }
-html.retro .section-light,
-html.retro .section-dark { padding: 1.5rem 0 !important; }
-html.retro #hero .container { padding-top: 1rem; padding-bottom: 1rem; }
-
-/* Plain horizontal rules between sections */
-html.retro section + section,
-html.retro .parallax-band + section,
-html.retro .site-footer {
-  border-top: 2px groove #fff !important;
+html.retro .hero-title { color: #ffcc00 !important; font-size: 1.1em !important; font-weight: bold !important; }
+html.retro .hero-lead {
+  color: #fff !important;
+  font-size: 1em !important;
+  line-height: 1.4 !important;
+  max-width: 42em !important;
+  text-align: left;
 }
-html.retro #hero { border-bottom: 2px groove #fff !important; }
+html.retro .terminal-tag { background: #000 !important; border: 2px inset #fff !important; }
+html.retro .terminal-prompt { color: #00ff00 !important; font-family: "Courier New", Courier, monospace !important; }
 
-/* Photo bands are pure decoration (CSS backgrounds), so drop them */
-html.retro .parallax-band { display: none !important; }
+html.retro .about-lead { font-size: 1em !important; line-height: 1.45 !important; }
+html.retro .location-city { font-size: 1.2em !important; font-weight: bold !important; color: #003399 !important; }
+html.retro #about .col-lg-7,
+html.retro #location .col-lg-5 { text-align: left; padding-left: 16px; padding-right: 16px; }
 
-/* ---------- Headings: centered, bold, default sizes ---------- */
-html.retro h1, html.retro h2, html.retro h3 {
-  text-align: center !important;
+/* ---------- Links ---------- */
+html.retro a:not(.btn) { color: #0000ff !important; text-decoration: underline !important; }
+html.retro a:not(.btn):visited { color: #800080 !important; }
+html.retro a:not(.btn):hover { color: #ff0000 !important; }
+
+/* ---------- Navigation: royal blue bar ---------- */
+html.retro #main-nav {
+  position: static !important;
+  background: #003366 !important;
+  border-bottom: 3px solid #ffcc00 !important;
+  padding: 4px 0 !important;
+}
+html.retro .brand-text {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 1.1em !important;
   font-weight: bold !important;
   letter-spacing: 0 !important;
 }
-html.retro .hero-name { font-size: 2em !important; margin: 0.4em 0 !important; }
-html.retro .hero-title { font-size: 1.15em !important; font-weight: bold !important; }
-html.retro .section-title { font-size: 1.75em !important; margin: 0.5em 0 !important; }
-html.retro .section-sub { max-width: none !important; text-align: center; }
-html.retro .hero-lead { max-width: 40em !important; font-size: 1em !important; line-height: 1.3 !important; text-align: left; }
-html.retro .about-lead { font-size: 1em !important; line-height: 1.3 !important; }
-html.retro .location-city { font-size: 1.17em !important; font-weight: bold !important; }
-html.retro .skill-card h3,
-html.retro .project-card h3 { font-size: 1.1em !important; margin: 0.4em 0 !important; }
-html.retro .skill-card p,
-html.retro .project-card p { font-size: 1em !important; line-height: 1.3 !important; }
-html.retro #about .col-lg-7,
-html.retro #location .col-lg-5 { text-align: left; }
-
-/* ---------- Links ---------- */
-html.retro a:not(.btn) { color: #0000ee !important; text-decoration: underline !important; }
-html.retro a:not(.btn):visited { color: #551a8b !important; }
-html.retro a:not(.btn):hover { color: #ee0000 !important; }
-html.retro .brand-text { font-size: 1em !important; font-weight: bold !important; letter-spacing: 0 !important; }
 html.retro .brand-text::before { content: none !important; }
-
-/* ---------- Navigation: plain gray bar, not fixed ---------- */
-html.retro #main-nav {
-  position: static !important;
-  background: #c0c0c0 !important;
-  border-bottom: 2px groove #fff !important;
-  padding: 4px 0 !important;
-}
+html.retro #main-nav a.brand-text,
+html.retro #main-nav .nav-link { color: #fff !important; text-decoration: underline !important; }
+html.retro #main-nav a.brand-text { color: #ffcc00 !important; font-style: italic; }
+html.retro #main-nav a.brand-text:visited,
+html.retro #main-nav .nav-link:visited { color: #ccccff !important; }
+html.retro #main-nav a.brand-text:hover,
+html.retro #main-nav .nav-link:hover,
+html.retro #main-nav .nav-link.active { color: #ffcc00 !important; }
 html.retro #main-nav .nav-link {
-  color: #0000ee !important;
-  text-decoration: underline !important;
   font-size: 1em !important;
   letter-spacing: 0 !important;
   padding: 0.25rem 0.75rem !important;
 }
-html.retro #main-nav .nav-link:visited { color: #551a8b !important; }
-html.retro #main-nav .nav-link:hover,
-html.retro #main-nav .nav-link.active { color: #ee0000 !important; }
 html.retro #main-nav .dropdown-menu {
   background: #c0c0c0 !important;
   border: 2px outset #fff !important;
@@ -158,13 +190,13 @@ html.retro #main-nav .dropdown-menu {
   overflow-y: auto;
 }
 html.retro #main-nav .dropdown-item {
-  color: #0000ee !important;
+  color: #0000ff !important;
   text-decoration: underline;
   font-size: 1em !important;
   padding: 0.2rem 0.6rem !important;
   background: transparent !important;
 }
-html.retro #main-nav .dropdown-item:visited { color: #551a8b !important; }
+html.retro #main-nav .dropdown-item:visited { color: #800080 !important; }
 html.retro #main-nav .dropdown-item:hover,
 html.retro #main-nav .dropdown-item:focus { background: #000080 !important; color: #fff !important; }
 
@@ -179,57 +211,72 @@ html.retro .navbar-toggler:active { border-style: inset !important; }
 html.retro .navbar-toggler-icon { display: none !important; }
 html.retro .navbar-toggler::after {
   content: "Menu";
-  font-family: "Times New Roman", Times, serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1em;
   color: #000;
 }
 
-/* ---------- Buttons: default gray bevel ---------- */
+/* ---------- Buttons: Windows 98 gray bevel ---------- */
 html.retro .btn,
 html.retro #style-toggle {
   background: #c0c0c0 !important;
   color: #000 !important;
   border: 2px outset #fff !important;
-  border-radius: 0 !important;
+  font-family: Arial, Helvetica, sans-serif !important;
   font-size: 1em !important;
   font-weight: normal !important;
   letter-spacing: 0 !important;
   text-decoration: none !important;
-  padding: 3px 12px !important;
+  padding: 3px 14px !important;
 }
 html.retro .btn:hover,
-html.retro #style-toggle:hover { background: #d4d4d4 !important; color: #000 !important; }
+html.retro #style-toggle:hover { background: #d4d0c8 !important; color: #000 !important; }
 html.retro .btn:active,
 html.retro #style-toggle:active { border-style: inset !important; }
 html.retro .btn:focus-visible,
 html.retro #style-toggle:focus-visible,
 html.retro a:focus-visible { outline: 1px dotted #000 !important; outline-offset: 2px; }
+html.retro #hero a:focus-visible { outline-color: #fff !important; }
 
-/* ---------- Cards / boxes: simple bordered cells ---------- */
+/* ---------- Cards: portal boxes with a tinted title strip ---------- */
 html.retro .skill-card,
 html.retro .project-card,
 html.retro .about-stat {
-  background: transparent !important;
-  border: 1px solid #000 !important;
+  background: #fff !important;
+  border: 1px solid #99b3cc !important;
   padding: 8px !important;
   transform: none !important;
 }
-html.retro .about-stat { padding: 6px 2px !important; }
-html.retro .about-stat span { font-size: 0.9em !important; font-weight: bold !important; letter-spacing: 0 !important; }
+html.retro .about-stat { padding: 6px 2px !important; background: #f2f7fc !important; }
+html.retro .about-stat span { font-size: 0.9em !important; font-weight: bold !important; letter-spacing: 0 !important; color: #003399 !important; }
+
+html.retro .skill-card h3,
+html.retro .project-card h3 {
+  font-size: 1em !important;
+  font-weight: bold !important;
+  text-align: left !important;
+  color: #003399 !important;
+  background: #cce0ff;
+  margin: -8px -8px 8px !important;
+  padding: 3px 8px !important;
+}
+html.retro .project-card .project-tag { margin-bottom: 6px; }
+html.retro .project-card h3 { margin-top: 6px !important; }
+html.retro .skill-card p,
+html.retro .project-card p { font-size: 1em !important; line-height: 1.4 !important; }
 
 html.retro .project-tag {
-  background: transparent !important;
-  color: #000 !important;
-  border: 1px solid #000;
+  background: #336699 !important;
+  color: #fff !important;
   font-size: 0.75em !important;
   font-weight: bold !important;
-  padding: 0 4px !important;
+  padding: 1px 6px !important;
   letter-spacing: 0 !important;
 }
 html.retro .project-tech span {
   background: #fff !important;
   color: #000 !important;
-  border: 1px solid #808080 !important;
+  border: 1px solid #000 !important;
   font-size: 0.8em !important;
   padding: 0 4px !important;
 }
@@ -241,50 +288,93 @@ html.retro .project-card code {
   font-family: "Courier New", Courier, monospace !important;
   padding: 0 3px !important;
 }
-html.retro .terminal-tag {
-  background: transparent !important;
-  border: 1px solid #000 !important;
-}
-html.retro .terminal-prompt { font-family: "Courier New", Courier, monospace !important; }
 
 html.retro .location-map {
-  border: 2px inset #fff !important;
+  border: 1px solid #336699 !important;
   width: 420px;
   max-width: 100%;
   height: auto;
 }
 
 /* ---------- Footer ---------- */
-html.retro .site-footer { padding: 0.75rem 0 !important; font-size: 1em !important; }
+html.retro .site-footer {
+  background: #336699 !important;
+  color: #fff !important;
+  max-width: 900px;
+  margin: 8px auto !important;
+  padding: 10px 8px !important;
+  border: 1px solid #336699 !important;
+  font-size: 1em !important;
+}
+html.retro .site-footer p { color: #fff !important; }
 
 /* ---------- Retro-only decorations ---------- */
 html.retro .retro-banner {
   text-align: center;
-  font-weight: bold;
-  background: #ffff00;
+  padding: 3px 8px;
+  background: #ffcc00;
   color: #000;
-  border-top: 3px dashed #000;
-  border-bottom: 3px dashed #000;
-  padding: 4px 8px;
+  border-bottom: 1px solid #000;
+  font-size: 0.85em;
+  font-weight: bold;
 }
+html.retro .retro-banner .msg { display: inline; }
+
+/* "Headline" ticker under the nav */
+html.retro .retro-marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  background: #ffffe0;
+  color: #003399;
+  font-weight: bold;
+  border-bottom: 1px solid #99b3cc;
+  padding: 3px 0;
+  text-align: center;
+}
+html.retro .retro-marquee span { display: inline-block; }
+
 html.retro .retro-counter { text-align: center; margin: 0.5rem 0; }
 html.retro .retro-counter .digits {
   display: inline-block;
   background: #000;
-  color: #fff;
+  color: #00ff00;
   font-family: "Courier New", Courier, monospace;
-  letter-spacing: 2px;
-  padding: 1px 6px;
+  letter-spacing: 3px;
+  padding: 1px 8px;
   border: 2px inset #fff;
 }
-html.retro .retro-netscape { text-align: center; font-size: 0.85em; margin: 0.5rem 0 0; }
+
+html.retro .retro-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0.5rem 0 0;
+}
+html.retro .retro-badges span {
+  background: #fff;
+  color: #003399;
+  border: 1px solid #99b3cc;
+  font-size: 0.75em;
+  font-weight: bold;
+  padding: 2px 8px;
+}
+html.retro .retro-netscape { text-align: center; font-size: 0.85em; margin: 0.5rem 0 0; color: #fff; }
+
+/* Blinking + scrolling only when motion is welcome */
+@media (prefers-reduced-motion: no-preference) {
+  html.retro .retro-blink { animation: retro-blink 1s steps(1) infinite; }
+  html.retro .retro-marquee span { padding-left: 100%; animation: retro-scroll 22s linear infinite; }
+}
+@keyframes retro-blink { 50% { visibility: hidden; } }
+@keyframes retro-scroll { to { transform: translateX(-100%); } }
 
 /* ---------- Small screens: keep it usable ---------- */
 @media (max-width: 576px) {
+  html.retro .hero-name { font-size: 1.8em !important; }
+  html.retro .section-title { font-size: 1.3em !important; }
   /* g-5 rows have 3rem gutters that overflow the phone viewport; tighten them */
   html.retro .row.g-5 { --bs-gutter-x: 1.5rem; --bs-gutter-y: 1.5rem; }
-  html.retro .hero-name { font-size: 1.6em !important; }
-  html.retro .hero-lead { text-align: left; }
   html.retro .about-stat-grid { gap: 4px !important; }
   html.retro #main-nav .nav-link { padding: 0.4rem 0.5rem !important; }
 }
