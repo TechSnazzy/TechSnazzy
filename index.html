@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="retro">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Sean Morrison, Microsoft 365 & Endpoint Administrator specializing in Windows, macOS & Linux device management, Azure, Intune, Entra ID, SharePoint, OneDrive, Teams, and Exchange Online." />
   <script>
-    // Apply saved Regular/Retro choice before first paint (no flash of wrong style)
+    // Retro is the default (the class is on <html> in the markup). Only an explicit
+    // saved "regular" choice removes it, before first paint, so there is no flash.
     (function () {
-      try { if (localStorage.getItem('siteStyle') === 'retro') document.documentElement.classList.add('retro'); } catch (e) {}
+      try { if (localStorage.getItem('siteStyle') === 'regular') document.documentElement.classList.remove('retro'); } catch (e) {}
     })();
   </script>
   <link rel="icon" type="image/png" href="favicon.png" />
@@ -431,7 +432,7 @@
   </footer>
 
   <!-- REGULAR / RETRO TOGGLE -->
-  <button type="button" id="style-toggle">Switch to Retro</button>
+  <button type="button" id="style-toggle">Switch to Regular</button>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
