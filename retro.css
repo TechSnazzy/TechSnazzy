@@ -91,13 +91,13 @@ html.retro section::before {
     #f00 0 16.6%, #f80 0 33.3%, #ff0 0 50%, #0c0 0 66.6%, #09f 0 83.3%, #c0f 0 100%);
 }
 
-/* Desktop: left link pane + main area, left-aligned like a fixed-width table */
+/* Desktop: left link pane + main area, centered fixed-width table */
 @media (min-width: 768px) {
   html.retro body {
     display: grid;
     grid-template-columns: 200px minmax(0, 1fr);
     max-width: 1000px;
-    margin: 0;
+    margin: 0 auto;
     align-items: start;
   }
   html.retro .retro-banner,
