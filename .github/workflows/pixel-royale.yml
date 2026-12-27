@@ -1,0 +1,39 @@
+name: pixel royale
+
+on:
+  schedule:
+    - cron: "30 */12 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main, pixel-royale]
+    paths: ["royale/**", ".github/workflows/pixel-royale.yml"]
+
+concurrency:
+  group: pixel-royale
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: draw the match from the contribution graph
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node royale/generate.mjs --user "$GITHUB_REPOSITORY_OWNER" --out "$RUNNER_TEMP/royale" --results win,win,lose,win
+
+      # Own branch on purpose: the Pac-Man job force-pushes "output" and would delete these.
+      - name: publish to the royale-output branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan royale-output
+          git rm -rfq --cached .
+          cp "$RUNNER_TEMP"/royale/*.svg .
+          git add pixel-royale.svg pixel-royale-dark.svg
+          git commit -m "Update Pixel Royale"
+          git push --force origin royale-output

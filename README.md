@@ -18,11 +18,21 @@
 
 <p align="center">
   <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TechSnazzy/TechSnazzy/royale-output/pixel-royale-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TechSnazzy/TechSnazzy/royale-output/pixel-royale.svg" />
+    <img src="https://raw.githubusercontent.com/TechSnazzy/TechSnazzy/royale-output/pixel-royale-dark.svg" alt="Pixel battle royale played on my contribution graph" />
+  </picture>
+</p>
+
+<!-- Pac-Man version, still refreshed by pacman.yml. To go back, swap this with the block above.
+<p align="center">
+  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TechSnazzy/TechSnazzy/output/pacman-contribution-graph-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TechSnazzy/TechSnazzy/output/pacman-contribution-graph.svg" />
     <img src="https://raw.githubusercontent.com/TechSnazzy/TechSnazzy/output/pacman-contribution-graph-dark.svg" alt="Pac-Man eating my contribution graph" />
   </picture>
 </p>
+-->
 
 ### whoami
 
