@@ -12,6 +12,9 @@
 /* Retro-only extras (banner, ticker, counter, badges): hidden unless retro is on */
 .retro-only { display: none; }
 html.retro .retro-only { display: block; }
+/* Link pane: emoji show in retro only; the heading only in the desktop pane */
+.nav-emoji, .nav-heading { display: none; }
+html.retro .nav-emoji { display: inline; }
 
 /* ---------- Toggle button: regular look ---------- */
 #style-toggle {
@@ -81,14 +84,13 @@ html.retro .section-light,
 html.retro .section-dark { padding: 0 0 10px !important; }
 html.retro .container { padding-left: 12px !important; padding-right: 12px !important; }
 
-/* Rainbow bar across the top of every section */
+/* Plain divider across the top of every section */
 html.retro section::before {
   content: "";
   display: block;
-  height: 6px;
+  height: 3px;
   margin-bottom: 4px;
-  background: linear-gradient(90deg,
-    #f00 0 16.6%, #f80 0 33.3%, #ff0 0 50%, #0c0 0 66.6%, #09f 0 83.3%, #c0f 0 100%);
+  background: #9966cc;
 }
 
 /* Desktop: left link pane + main area, centered fixed-width table */
@@ -103,7 +105,8 @@ html.retro section::before {
   html.retro .retro-banner,
   html.retro .retro-marquee,
   html.retro .site-footer { grid-column: 1 / -1; }
-  html.retro #main-nav { grid-column: 1; grid-row: 3 / span 10; }
+  /* span = number of sections beside the pane; extra rows would leave a gap above the footer */
+  html.retro #main-nav { grid-column: 1; grid-row: 3 / span 6; }
   html.retro #hero,
   html.retro section,
   html.retro .parallax-band { grid-column: 2; }
@@ -139,7 +142,7 @@ html.retro .hero-lead {
   text-align: left;
 }
 
-/* Old photo bands: collapse (the rainbow bars do the dividing now) */
+/* Old photo bands: collapse (the plain dividers do the dividing now) */
 html.retro .parallax-band { display: none !important; }
 
 /* ---------- Headings ---------- */
@@ -236,16 +239,22 @@ html.retro .navbar-toggler::after {
 @media (min-width: 768px) {
   html.retro #main-nav .navbar-collapse { display: block !important; }
   html.retro #main-nav .navbar-nav { flex-direction: column; }
-  html.retro #main-nav .nav-link { display: block; padding: 1px 0 !important; }
-  html.retro #main-nav .nav-link::before { content: "\2022\00a0"; color: #fff; }
+  html.retro #main-nav .nav-link { display: block; padding: 0 0 0 8px !important; }
+  html.retro #main-nav .nav-heading {
+    display: block;
+    color: #00ff00;
+    font-family: "Comic Sans MS", "Comic Sans", "Comic Neue", Verdana, sans-serif !important;
+    font-size: 0.8125rem;
+    font-weight: bold;
+  }
   html.retro #main-nav .dropdown-toggle {
+    padding: 1px 0 !important;
     color: #00ff00 !important;
     font-weight: bold;
     text-decoration: none !important;
     pointer-events: none;
     margin-top: 8px;
   }
-  html.retro #main-nav .dropdown-toggle::before { content: none; }
   html.retro #main-nav .dropdown-menu {
     display: block !important;
     position: static !important;
@@ -398,10 +407,9 @@ html.retro .site-footer {
 html.retro .site-footer::before {
   content: "";
   display: block;
-  height: 6px;
+  height: 3px;
   margin-bottom: 8px;
-  background: linear-gradient(90deg,
-    #f00 0 16.6%, #f80 0 33.3%, #ff0 0 50%, #0c0 0 66.6%, #09f 0 83.3%, #c0f 0 100%);
+  background: #9966cc;
 }
 html.retro .site-footer p { color: #fff !important; }
 

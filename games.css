@@ -1,0 +1,86 @@
+/* =============================================
+   TILE PAGES (games.html and coursework.html)
+   Regular look first, then the html.retro version.
+   ============================================= */
+body.games-page { background: var(--navy-mid); }
+
+.games-section { padding: 1.5rem 0 2.5rem; background: var(--navy-mid); }
+#games-intro { padding: 7rem 0 1.5rem; text-align: center; background: var(--navy); }
+.games-section .section-sub { margin: 0; }
+#games-intro .section-sub { margin: 0 auto; }
+#games-intro .section-title { font-size: clamp(2rem, 6vw, 3.2rem); }
+/* the shared "muted" text is too faint for body copy on this page */
+.games-page .text-muted-light { color: rgba(255,255,255,0.72) !important; }
+
+.game-grid {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 1.5rem;
+}
+
+.game-tile {
+  position: relative; /* the title link stretches over the whole tile */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.game-tile:hover,
+.game-tile:focus-within {
+  transform: translateY(-5px);
+  border-color: var(--cyan);
+  box-shadow: 0 10px 32px rgba(0,212,255,0.2);
+}
+
+.game-thumb { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.game-info { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 1.1rem 1.2rem 1.2rem; }
+.game-tag { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cyan); }
+.game-tile h3 { font-size: 1.15rem; font-weight: 700; margin: 0.25rem 0 0.45rem; }
+.game-tile h3 a { color: #fff; text-decoration: none; }
+.game-tile h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.game-tile h3 a:focus-visible { outline: none; }
+.game-tile:has(a:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; }
+.game-tile p { font-size: 0.9rem; line-height: 1.55; color: rgba(255,255,255,0.75); margin: 0 0 0.9rem; }
+
+.game-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1rem; }
+.game-chips span { font-size: 0.72rem; color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.09); border-radius: 999px; padding: 0.15rem 0.6rem; }
+
+.game-play { margin-top: auto; font-size: 0.85rem; font-weight: 700; color: var(--navy); background: var(--cyan); border-radius: 999px; padding: 0.4rem 1.1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .game-tile { transition: none; }
+  .game-tile:hover, .game-tile:focus-within { transform: none; }
+}
+
+/* ---------- Retro: beveled arcade tiles ---------- */
+html.retro .games-section { padding: 0 0 12px !important; }
+html.retro .games-section .section-sub { text-align: center !important; }
+html.retro .game-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 215px), 1fr)); gap: 12px; margin-top: 8px; }
+html.retro .game-tile { background: #000066; border: 3px outset #9999ff; }
+html.retro .game-tile:hover,
+html.retro .game-tile:focus-within { transform: none; background: #330066; border-color: #ff66ff; }
+html.retro .game-thumb { border-bottom: 3px ridge #ffcc00; }
+html.retro .game-info { padding: 6px 8px 8px; }
+html.retro .game-tag { color: #ff9900; font: bold 11px Arial, Helvetica, sans-serif !important; letter-spacing: 0; }
+html.retro .game-tag::before { content: "["; }
+html.retro .game-tag::after { content: "]"; }
+html.retro .game-tile h3 { font-family: "Comic Sans MS", "Comic Sans", "Comic Neue", Verdana, sans-serif; font-size: 1.05em; margin: 2px 0; }
+html.retro .game-tile h3 a { color: #ffff00 !important; }
+html.retro .game-tile:nth-child(3n+2) h3 a { color: #00ff99 !important; }
+html.retro .game-tile:nth-child(3n+3) h3 a { color: #ff99cc !important; }
+html.retro .game-tile p { color: #fff; font-size: 1em; line-height: 1.25; margin: 0 0 6px; }
+html.retro .game-chips { display: block; margin-bottom: 8px; }
+html.retro .game-chips span { background: transparent; color: #66ffff; font-size: 0.85em; font-style: italic; padding: 0; }
+html.retro .game-chips span:not(:last-child)::after { content: " | "; color: #cc99ff; }
+html.retro .game-play { background: #c0c0c0; color: #000; border: 2px outset #fff; font: bold 13px Arial, Helvetica, sans-serif !important; padding: 3px 14px; }
+html.retro .game-tile:active .game-play { border-style: inset; }
+/* Fewer sections here than on the home page, so the link pane spans fewer rows */
+@media (min-width: 768px) {
+  html.retro .games-page #main-nav { grid-row: 3 / span 2; }
+}
